@@ -57,7 +57,7 @@ def create():
                 )
                 db.commit()
             except sqlite3.Error as e:
-                flash(f"Error DataBase: {e}", 'error')
+                flash(f"Database Error: {e}", 'error')
                 return redirect(url_for('blog.create'))
 
             return redirect(url_for('blog.index'))
