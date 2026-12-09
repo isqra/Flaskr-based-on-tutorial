@@ -9,9 +9,17 @@
     <label for="title">Title</label>
     <input name="title" id="title"
       value="{{ request.form['title'] or post['title'] }}" required>
-    
-    <label for="tags">Tags</label>
-    <input name="tags" id="tags" value="{{ request.form['tags'] or post['tags'] if post else '' }}">
+
+        <label>Tags</label>
+    <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 15px;">
+        {% for tag in all_tags %}
+            <label style="display: flex; align-items: center; gap: 5px;">
+                <input type="checkbox" name="tags" value="{{ tag['id'] }}" 
+                       {% if tag['id'] in current_tag_id %}checked{% endif %}>
+                {{ tag['name'] }}
+            </label>
+        {% endfor %}
+    </div>
 
     <label for="body">Body</label>
     <textarea name="body" id="body">{{ request.form['body'] or post['body'] }}</textarea>
